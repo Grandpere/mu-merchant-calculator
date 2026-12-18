@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="fr">
+  <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#14111d">
+    <link rel="stylesheet" href="./src/styles/main.css">
+    <title>MU · Calculateur de marchand</title>
+  </head>
+  <body>
+    <main class="shell">
+      <header class="hero">
+        <div class="brand-mark" aria-hidden="true">
+          <svg viewBox="0 0 64 64" fill="none"><path d="M32 9 47 28 32 54 17 28Z" fill="#ad71ff"/><path d="m32 9 1 45 14-26Z" fill="#7041d7"/><path d="m17 28 15 5 15-5-15-6Z" fill="#d9b8ff"/><path d="m11 18 5 5m37-5-5 5M8 32h6m42 0h-6" stroke="#ad71ff" stroke-width="2" stroke-linecap="round"/></svg>
+        </div>
+        <div>
+          <p class="eyebrow">MU: Dark Epoch</p>
+          <h1>Calculateur de marchand</h1>
+          <p class="subtitle">Estime tes gains en garnets et prépare tes ventes d’ailes.</p>
+        </div>
+      </header>
+      <section class="panel merchant-panel" aria-labelledby="merchant-title">
+        <div class="section-heading"><span class="step">01</span><h2 id="merchant-title">Le marchand</h2></div>
+        <div class="merchant-options">
+          <label class="choice"><input type="radio" name="merchant" value="normal" checked><span><strong>Mysterious Merchant</strong><small>60 000 garnets par recharge</small></span></label>
+          <label class="choice"><input type="radio" name="merchant" value="bizarre"><span><strong>Bizarre Merchant</strong><small>Capacité illimitée</small></span></label>
+        </div>
+        <div id="capacity-controls" class="capacity-controls">
+          <label for="remaining">Solde disponible <span class="muted">/ 60 000</span></label>
+          <div class="capacity-input"><input id="remaining" type="number" min="0" max="60000" step="1" inputmode="numeric"><button id="refill" type="button" class="secondary">Recharge constatée</button></div>
+          <progress id="capacity-progress" max="60000" value="60000" aria-label="Solde disponible"></progress>
+          <p class="hint">Le prix brut de chaque aile est déduit du solde. Ajuste-le selon le jeu.</p>
+        </div>
+        <div class="recharge-controls">
+          <h3>Recharge estimée du sac</h3>
+          <p class="hint">Recopie le délai affiché dans le jeu ou choisis une date. La recharge reste à confirmer dans le jeu.</p>
+          <div class="recharge-fields">
+            <label>Jours affichés <input id="recharge-days" type="number" min="0" max="3650" step="1" placeholder="28"></label>
+            <button id="set-recharge-days" type="button" class="secondary">Estimer</button>
+            <label>Date estimée <input id="recharge-date" type="date"></label>
+            <button id="clear-recharge" type="button" class="secondary">Effacer</button>
+          </div>
+          <p id="recharge-status" class="hint" aria-live="polite"></p>
+        </div>
+        <details class="game-rules">
+          <summary>Règles indiquées dans le jeu</summary>
+          <p>Les objets vendus jusqu’à 35 000 garnets inclus sont taxés à 10 %, les autres à 20 %. Seuls les objets échangeables sont acceptés.</p>
+          <p>Le mercredi, de 11 h à 24 h, le marchand renouvelle ses marchandises. Ce créneau concerne son stock d’objets.</p>
+        </details>
+        <p id="unlimited-note" class="hint" hidden>Toutes les ailes saisies peuvent être vendues pendant l’activation.</p>
+      </section>
+      <section class="panel inventory" aria-labelledby="inventory-title">
+        <div class="section-heading"><span class="step">02</span><h2 id="inventory-title">Tes ailes</h2></div>
+        <p class="hint intro">Indique les quantités disponibles dans ton inventaire. Taxe de 10 % jusqu’à 35 000 garnets inclus, puis 20 %.</p>
+        <div class="table-wrap">
+          <table>
+            <thead><tr><th scope="col">Type d’aile</th><th scope="col">Prix brut</th><th scope="col">Taxe</th><th scope="col">Net / unité</th><th scope="col">Quantité</th><th scope="col">À vendre</th></tr></thead>
+            <tbody id="wing-rows"></tbody>
+          </table>
+        </div>
+        <button id="reset" type="button" class="secondary reset">Réinitialiser les quantités</button>
+      </section>
+      <section class="panel summary" aria-labelledby="summary-title">
+        <div class="section-heading"><span class="step">03</span><h2 id="summary-title">Récapitulatif</h2></div>
+        <div class="metrics">
+          <div class="metric primary"><span>Gain réalisable maintenant</span><strong id="possible">0</strong><small>garnets après taxe</small></div>
+          <div class="metric"><span>Gain total potentiel</span><strong id="potential">0</strong><small>toutes les ailes, après taxe</small></div>
+          <div class="metric"><span>Taxes totales</span><strong id="tax-total">0</strong><small>sur l’ensemble des ailes</small></div>
+        </div>
+        <p id="suggestion" class="hint" aria-live="polite"></p>
+        <div class="actions"><button id="record" type="button" disabled>Enregistrer les ventes proposées</button><button id="undo" type="button" class="secondary" disabled>Annuler la dernière vente</button></div>
+      </section>
+      <footer><span id="storage-note">Saisie conservée dans ce navigateur.</span> Aucune donnée envoyée par l’application.</footer>
+    </main>
+    <script type="module" src="./src/main.js"></script>
+  </body>
+</html>
