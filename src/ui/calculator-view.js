@@ -2,6 +2,7 @@ import { WINGS, MERCHANT_CAPACITY } from '../data/wings.js';
 import { netPrice, totals, bestSales, quantity, remainingCapacity, remainingAfterSale, MAX_QUANTITY } from '../domain/calculator.js';
 
 import { dateFromDays, daysUntil, validDate } from '../domain/replenishment.js';
+import { characterName, selectCharacter } from '../storage/settings.js';
 
 const format = new Intl.NumberFormat('fr-FR').format;
 const byId = id => document.getElementById(id);
@@ -33,6 +34,7 @@ export function createView(settings, onChange) {
 
   function syncInputs() {
     document.querySelectorAll('input[name="merchant"]').forEach(input => { input.checked = input.value === state.merchant; });
+    byId('character-name').value = state.character;
     byId('remaining').value = state.remaining;
     byId('recharge-date').value = state.replenishmentDate ?? '';
     for (const row of rows.children) row.querySelector('input').value = state.quantities[row.dataset.id];
@@ -84,6 +86,23 @@ export function createView(settings, onChange) {
     render();
     onChange(state);
   }
+
+  byId('character-form').addEventListener('submit', event => {
+    event.preventDefault();
+    const name = characterName(byId('character-name').value);
+    if (!name) return;
+    const switching = state.character && state.character.toLocaleLowerCase('fr-FR') !== name.toLocaleLowerCase('fr-FR');
+    if (switching && !window.confirm('Changer de personnage effacera la saisie locale du personnage actuel. Continuer ?')) {
+      byId('character-name').value = state.character;
+      return;
+    }
+    state = selectCharacter(state, name);
+    syncInputs();
+    changed();
+    byId('character-status').textContent = switching
+      ? 'Nouveau personnage sélectionné. La saisie précédente a été remplacée.'
+      : 'Personnage sélectionné. Sa saisie est conservée dans ce navigateur.';
+  });
 
   document.querySelectorAll('input[name="merchant"]').forEach(input => {
     input.addEventListener('change', () => { state.merchant = input.value; changed(); });
@@ -144,5 +163,8 @@ export function createView(settings, onChange) {
     onChange(state);
   });
   syncInputs();
+  byId('character-status').textContent = state.character
+    ? `Saisie actuelle · ${state.character}`
+    : 'Aucun nom associé à la saisie actuelle.';
   render();
 }

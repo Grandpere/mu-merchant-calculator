@@ -118,3 +118,8 @@ footer { text-align: center; font-size: .78rem; padding: 8px; }
 .game-rules { margin-top: 16px; color: var(--muted); font-size: .85rem; line-height: 1.5; }
 .game-rules summary { cursor: pointer; color: var(--accent); }
 .game-rules p { margin: 8px 0 0; }
+
+.character-form { margin-top: 12px; }
+.character-form label { color: var(--muted); font-size: .85rem; }
+.character-fields { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 5px; }
+.character-fields input { background: #12101b; color: #f2ecff; border: 1px solid #494057; border-radius: 9px; padding: 9px 10px; min-width: 0; }

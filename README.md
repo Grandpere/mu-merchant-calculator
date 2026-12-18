@@ -19,7 +19,7 @@ Exécuter les tests avec `npm test`.
 - « Enregistrer les ventes proposées » met à jour l’inventaire et le solde localement. Une annulation est disponible jusqu’à la prochaine modification.
 - Le délai affiché par le jeu peut être saisi en jours pour estimer une date de recharge. La date peut aussi être choisie directement. Le solde reste manuel et le bouton de recharge le remet à 60 000 après vérification dans le jeu.
 - Le renouvellement des marchandises du mercredi de 11 h à 24 h est distinct de la recharge du sac. Le fuseau horaire du jeu n’est pas précisé dans l’infobulle.
-- Les saisies sont conservées dans le stockage local du navigateur si celui-ci est disponible.
+- Les saisies sont conservées dans le stockage local du navigateur si celui-ci est disponible. Un seul personnage est retenu. Associer un premier nom conserve la saisie existante. Sélectionner un autre nom remplace la saisie après confirmation. Pour retrouver un ancien personnage, il faut ressaisir ses données.
 
 ## GitHub Pages
 

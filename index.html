@@ -19,6 +19,18 @@
           <p class="subtitle">Estime tes gains en garnets et prépare tes ventes d’ailes.</p>
         </div>
       </header>
+      <section class="panel character-panel" aria-labelledby="character-title">
+        <h2 id="character-title">Personnage actuel</h2>
+        <p class="hint">Ce navigateur conserve la dernière saisie pour un seul personnage. Utilise un nom distinct par serveur si nécessaire.</p>
+        <form id="character-form" class="character-form">
+          <label for="character-name">Nom du personnage</label>
+          <div class="character-fields">
+            <input id="character-name" type="text" maxlength="40" placeholder="Nom ou serveur / nom" required>
+            <button type="submit" class="secondary">Sélectionner</button>
+          </div>
+        </form>
+        <p id="character-status" class="hint" aria-live="polite"></p>
+      </section>
       <section class="panel merchant-panel" aria-labelledby="merchant-title">
         <div class="section-heading"><span class="step">01</span><h2 id="merchant-title">Le marchand</h2></div>
         <div class="merchant-options">
