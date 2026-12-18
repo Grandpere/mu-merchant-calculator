@@ -28,6 +28,11 @@ export function totals(quantities) {
   }, { gross: 0, net: 0, tax: 0, count: 0 });
 }
 
+// The merchant deducts the amount received after tax from its money bag.
+export function remainingAfterSale(available, quantities) {
+  return Math.max(0, remainingCapacity(available) - totals(quantities).net);
+}
+
 // Bounded knapsack. Prices are multiples of 100 garnets in this catalog.
 // Binary groups keep the work small even for large inventories.
 export function bestSales(quantities, available, merchant = 'normal') {

@@ -1,7 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { WINGS } from '../src/data/wings.js';
-import { quantity, remainingCapacity, netPrice, totals, bestSales } from '../src/domain/calculator.js';
+import { quantity, remainingCapacity, remainingAfterSale, netPrice, totals, bestSales } from '../src/domain/calculator.js';
 import { normalizeSettings } from '../src/storage/settings.js';
 
 test('taxes and totals use gross prices', () => {
@@ -56,4 +56,8 @@ test('optimal suggestion matches exhaustive search for small inventories', () =>
     assert.ok(totals(suggestion).gross <= available);
     for (const wing of WINGS) assert.ok(suggestion[wing.id] <= (inventory[wing.id] ?? 0));
   }
+});
+
+test('five Epic T1 deduct the net proceeds from the merchant balance', () => {
+  assert.equal(remainingAfterSale(60000, { 'epic-1': 5 }), 6000);
 });

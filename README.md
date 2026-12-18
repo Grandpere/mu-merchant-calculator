@@ -12,10 +12,10 @@ Exécuter les tests avec `npm test`.
 
 ## Fonctionnement
 
-- Le marchand normal dispose de 60 000 garnets par recharge. Chaque vente consomme son prix brut.
+- Le marchand normal dispose de 60 000 garnets par recharge. Chaque vente déduit le gain après taxe du solde. Le prix brut doit être inférieur ou égal au solde disponible pour autoriser la vente.
 - Le marchand bizarre accepte toutes les quantités saisies.
 - La taxe est de 10 % jusqu’à 35 000 garnets inclus, puis de 20 %. Les gains déduisent cette taxe.
-- La proposition maximise le gain net dans la limite du solde disponible.
+- La proposition maximise le gain net pour un lot dont le prix brut total reste dans le solde disponible.
 - « Enregistrer les ventes proposées » met à jour l’inventaire et le solde localement. Une annulation est disponible jusqu’à la prochaine modification.
 - Le délai affiché par le jeu peut être saisi en jours pour estimer une date de recharge. La date peut aussi être choisie directement. Le solde reste manuel et le bouton de recharge le remet à 60 000 après vérification dans le jeu.
 - Le renouvellement des marchandises du mercredi de 11 h à 24 h est distinct de la recharge du sac. Le fuseau horaire du jeu n’est pas précisé dans l’infobulle.

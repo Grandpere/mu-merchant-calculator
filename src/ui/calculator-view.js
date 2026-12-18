@@ -1,5 +1,5 @@
 import { WINGS, MERCHANT_CAPACITY } from '../data/wings.js';
-import { netPrice, totals, bestSales, quantity, remainingCapacity, MAX_QUANTITY } from '../domain/calculator.js';
+import { netPrice, totals, bestSales, quantity, remainingCapacity, remainingAfterSale, MAX_QUANTITY } from '../domain/calculator.js';
 
 import { dateFromDays, daysUntil, validDate } from '../domain/replenishment.js';
 
@@ -73,7 +73,7 @@ export function createView(settings, onChange) {
       : possible.count === 0
         ? 'Aucune aile ne peut être vendue avec le solde actuel.'
         : normal
-          ? `Proposition optimale · ${format(possible.count)} aile(s), ${format(possible.gross)} garnets de solde utilisés, ${format(state.remaining - possible.gross)} restants.`
+          ? `Proposition optimale · ${format(possible.count)} aile(s), ${format(possible.net)} garnets de solde utilisés, ${format(remainingAfterSale(state.remaining, proposal))} restants.`
           : `Vente de ${format(possible.count)} aile(s) sans plafond.`;
     byId('record').disabled = possible.count === 0;
     byId('undo').disabled = previous === null;
@@ -130,7 +130,7 @@ export function createView(settings, onChange) {
     if (!sold.count) return;
     previous = structuredClone(state);
     for (const wing of WINGS) state.quantities[wing.id] -= proposal[wing.id];
-    if (state.merchant === 'normal') state.remaining -= sold.gross;
+    if (state.merchant === 'normal') state.remaining = remainingAfterSale(state.remaining, proposal);
     syncInputs();
     render();
     onChange(state);
