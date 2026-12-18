@@ -1,8 +1,6 @@
 import { WINGS, MERCHANT_CAPACITY } from '../data/wings.js';
 import { netPrice, totals, bestSales, quantity, remainingCapacity, remainingAfterSale, MAX_QUANTITY } from '../domain/calculator.js';
 
-import { dateFromDays, daysUntil, validDate } from '../domain/replenishment.js';
-import { characterName, selectCharacter } from '../storage/settings.js';
 
 const format = new Intl.NumberFormat('fr-FR').format;
 const byId = id => document.getElementById(id);
@@ -34,9 +32,7 @@ export function createView(settings, onChange) {
 
   function syncInputs() {
     document.querySelectorAll('input[name="merchant"]').forEach(input => { input.checked = input.value === state.merchant; });
-    byId('character-name').value = state.character;
     byId('remaining').value = state.remaining;
-    byId('recharge-date').value = state.replenishmentDate ?? '';
     for (const row of rows.children) row.querySelector('input').value = state.quantities[row.dataset.id];
   }
 
@@ -45,18 +41,14 @@ export function createView(settings, onChange) {
     byId('capacity-controls').hidden = !normal;
     byId('unlimited-note').hidden = normal;
     byId('capacity-progress').value = state.remaining;
-    const days = daysUntil(state.replenishmentDate);
-    const dateLabel = state.replenishmentDate
-      ? new Intl.DateTimeFormat('fr-FR', { timeZone: 'UTC', dateStyle: 'long' }).format(new Date(state.replenishmentDate + 'T00:00:00Z'))
-      : '';
-    byId('recharge-status').textContent = days === null
-      ? 'Aucune date estimée enregistrée.'
-      : days > 0
-        ? `Recharge estimée le ${dateLabel} · environ ${days} jour(s).`
-        : `Date estimée atteinte (${dateLabel}). Vérifie le solde dans le jeu.`;
     const all = totals(state.quantities);
     proposal = bestSales(state.quantities, state.remaining, state.merchant);
     const possible = totals(proposal);
+    byId('summary-explanation').textContent = normal
+      ? 'Les ventes proposées respectent le solde du marchand. Le gain de toutes les ailes inclut aussi celles qui restent à vendre.'
+      : 'Le marchand est illimité. Le gain comprend toutes les ailes saisies.';
+    byId('potential-metric').hidden = !normal;
+    byId('possible-label').textContent = normal ? 'Gain des ventes proposées' : 'Gain de toutes les ailes';
     byId('possible').textContent = format(possible.net);
     byId('potential').textContent = format(all.net);
     byId('tax-total').textContent = format(all.tax);
@@ -87,55 +79,14 @@ export function createView(settings, onChange) {
     onChange(state);
   }
 
-  byId('character-form').addEventListener('submit', event => {
-    event.preventDefault();
-    const name = characterName(byId('character-name').value);
-    if (!name) return;
-    const switching = state.character && state.character.toLocaleLowerCase('fr-FR') !== name.toLocaleLowerCase('fr-FR');
-    if (switching && !window.confirm('Changer de personnage effacera la saisie locale du personnage actuel. Continuer ?')) {
-      byId('character-name').value = state.character;
-      return;
-    }
-    state = selectCharacter(state, name);
-    syncInputs();
-    changed();
-    byId('character-status').textContent = switching
-      ? 'Nouveau personnage sélectionné. La saisie précédente a été remplacée.'
-      : 'Personnage sélectionné. Sa saisie est conservée dans ce navigateur.';
-  });
-
   document.querySelectorAll('input[name="merchant"]').forEach(input => {
     input.addEventListener('change', () => { state.merchant = input.value; changed(); });
   });
   const remaining = byId('remaining');
   remaining.addEventListener('input', () => { state.remaining = remainingCapacity(remaining.value); changed(); });
   remaining.addEventListener('blur', () => { remaining.value = state.remaining; });
-  byId('set-recharge-days').addEventListener('click', () => {
-    const input = byId('recharge-days');
-    const date = dateFromDays(input.value);
-    if (!date) { input.reportValidity(); input.focus(); return; }
-    state.replenishmentDate = date;
-    byId('recharge-date').value = date;
-    changed();
-  });
-  byId('recharge-date').addEventListener('change', event => {
-    state.replenishmentDate = validDate(event.target.value);
-    event.target.value = state.replenishmentDate ?? '';
-    changed();
-  });
-  byId('clear-recharge').addEventListener('click', () => {
-    state.replenishmentDate = null;
-    byId('recharge-date').value = '';
-    byId('recharge-days').value = '';
-    changed();
-  });
-  // Refresh the estimate when the page stays open across midnight.
-  setInterval(render, 60000);
   byId('refill').addEventListener('click', () => {
     state.remaining = MERCHANT_CAPACITY;
-    state.replenishmentDate = null;
-    byId('recharge-date').value = '';
-    byId('recharge-days').value = '';
     remaining.value = state.remaining;
     changed();
   });
@@ -163,8 +114,5 @@ export function createView(settings, onChange) {
     onChange(state);
   });
   syncInputs();
-  byId('character-status').textContent = state.character
-    ? `Saisie actuelle · ${state.character}`
-    : 'Aucun nom associé à la saisie actuelle.';
   render();
 }

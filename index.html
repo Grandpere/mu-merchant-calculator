@@ -19,40 +19,17 @@
           <p class="subtitle">Estime tes gains en garnets et prépare tes ventes d’ailes.</p>
         </div>
       </header>
-      <section class="panel character-panel" aria-labelledby="character-title">
-        <h2 id="character-title">Personnage actuel</h2>
-        <p class="hint">Ce navigateur conserve la dernière saisie pour un seul personnage. Utilise un nom distinct par serveur si nécessaire.</p>
-        <form id="character-form" class="character-form">
-          <label for="character-name">Nom du personnage</label>
-          <div class="character-fields">
-            <input id="character-name" type="text" maxlength="40" placeholder="Nom ou serveur / nom" required>
-            <button type="submit" class="secondary">Sélectionner</button>
-          </div>
-        </form>
-        <p id="character-status" class="hint" aria-live="polite"></p>
-      </section>
       <section class="panel merchant-panel" aria-labelledby="merchant-title">
-        <div class="section-heading"><span class="step">01</span><h2 id="merchant-title">Le marchand</h2></div>
+        <div class="section-heading"><span class="step">01</span><h2 id="merchant-title">Type de marchand</h2></div>
         <div class="merchant-options">
-          <label class="choice"><input type="radio" name="merchant" value="normal" checked><span><strong>Mysterious Merchant</strong><small>60 000 garnets par recharge</small></span></label>
-          <label class="choice"><input type="radio" name="merchant" value="bizarre"><span><strong>Bizarre Merchant</strong><small>Capacité illimitée</small></span></label>
+          <label class="choice"><input type="radio" name="merchant" value="normal" checked><span><strong>Mysterious Merchant</strong><small>60 000 garnets disponibles sur une période de 30 jours</small></span></label>
+          <label class="choice"><input type="radio" name="merchant" value="bizarre"><span><strong>Bizarre Merchant</strong><small>Capacité illimitée après un achat</small></span></label>
         </div>
         <div id="capacity-controls" class="capacity-controls">
           <label for="remaining">Solde disponible <span class="muted">/ 60 000</span></label>
-          <div class="capacity-input"><input id="remaining" type="number" min="0" max="60000" step="1" inputmode="numeric"><button id="refill" type="button" class="secondary">Recharge constatée</button></div>
+          <div class="capacity-input"><input id="remaining" type="number" min="0" max="60000" step="1" inputmode="numeric"><button id="refill" type="button" class="secondary">Réinitialiser le solde</button></div>
           <progress id="capacity-progress" max="60000" value="60000" aria-label="Solde disponible"></progress>
-          <p class="hint">Le montant reçu après taxe est déduit du solde. Le prix brut doit tenir dans le solde disponible pour la vente.</p>
-        </div>
-        <div class="recharge-controls">
-          <h3>Recharge estimée du sac</h3>
-          <p class="hint">Recopie le délai affiché dans le jeu ou choisis une date. La recharge reste à confirmer dans le jeu.</p>
-          <div class="recharge-fields">
-            <label>Jours affichés <input id="recharge-days" type="number" min="0" max="3650" step="1" placeholder="28"></label>
-            <button id="set-recharge-days" type="button" class="secondary">Estimer</button>
-            <label>Date estimée <input id="recharge-date" type="date"></label>
-            <button id="clear-recharge" type="button" class="secondary">Effacer</button>
-          </div>
-          <p id="recharge-status" class="hint" aria-live="polite"></p>
+          <p class="hint">Le montant reçu après taxe est déduit du solde. Une aile est vendable si son prix brut est inférieur ou égal au solde disponible.</p>
         </div>
         <details class="game-rules">
           <summary>Règles indiquées dans le jeu</summary>
@@ -62,25 +39,27 @@
         <p id="unlimited-note" class="hint" hidden>Toutes les ailes saisies peuvent être vendues pendant l’activation.</p>
       </section>
       <section class="panel inventory" aria-labelledby="inventory-title">
-        <div class="section-heading"><span class="step">02</span><h2 id="inventory-title">Tes ailes</h2></div>
-        <p class="hint intro">Indique les quantités disponibles dans ton inventaire. Taxe de 10 % jusqu’à 35 000 garnets inclus, puis 20 %.</p>
+        <div class="section-heading"><span class="step">02</span><h2 id="inventory-title">Inventaire des ailes</h2></div>
+        <p class="hint intro">Saisir les quantités disponibles. Taxe de 10 % jusqu’à 35 000 garnets inclus, puis 20 %.</p>
         <div class="table-wrap">
           <table>
             <thead><tr><th scope="col">Type d’aile</th><th scope="col">Prix brut</th><th scope="col">Taxe</th><th scope="col">Net / unité</th><th scope="col">Quantité</th><th scope="col">À vendre</th></tr></thead>
             <tbody id="wing-rows"></tbody>
           </table>
         </div>
-        <button id="reset" type="button" class="secondary reset">Réinitialiser les quantités</button>
+        <button id="reset" type="button" class="secondary reset" title="Remettre toutes les quantités à zéro">Réinitialiser</button>
       </section>
       <section class="panel summary" aria-labelledby="summary-title">
         <div class="section-heading"><span class="step">03</span><h2 id="summary-title">Récapitulatif</h2></div>
+        <p id="summary-explanation" class="hint intro"></p>
         <div class="metrics">
-          <div class="metric primary"><span>Gain réalisable maintenant</span><strong id="possible">0</strong><small>garnets après taxe</small></div>
-          <div class="metric"><span>Gain total potentiel</span><strong id="potential">0</strong><small>toutes les ailes, après taxe</small></div>
+          <div class="metric primary"><span id="possible-label">Gain des ventes proposées</span><strong id="possible">0</strong><small>garnets après taxe</small></div>
+          <div id="potential-metric" class="metric"><span>Gain de toutes les ailes</span><strong id="potential">0</strong><small>si toutes les ailes sont vendues</small></div>
           <div class="metric"><span>Taxes totales</span><strong id="tax-total">0</strong><small>sur l’ensemble des ailes</small></div>
         </div>
         <p id="suggestion" class="hint" aria-live="polite"></p>
-        <div class="actions"><button id="record" type="button" disabled>Enregistrer les ventes proposées</button><button id="undo" type="button" class="secondary" disabled>Annuler la dernière vente</button></div>
+        <p class="hint">Confirmer enregistre les ventes proposées et met à jour le solde et l’inventaire. Annuler restaure la dernière vente enregistrée.</p>
+        <div class="actions"><button id="record" type="button" disabled>Confirmer</button><button id="undo" type="button" class="secondary" disabled>Annuler</button></div>
       </section>
       <footer><span id="storage-note">Saisie conservée dans ce navigateur.</span> Aucune donnée envoyée par l’application.</footer>
     </main>

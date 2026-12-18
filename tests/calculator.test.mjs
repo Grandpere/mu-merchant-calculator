@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { WINGS } from '../src/data/wings.js';
+import { WINGS, transactionTax } from '../src/data/wings.js';
 import { quantity, remainingCapacity, remainingAfterSale, netPrice, totals, bestSales } from '../src/domain/calculator.js';
 import { normalizeSettings } from '../src/storage/settings.js';
 
@@ -60,4 +60,21 @@ test('optimal suggestion matches exhaustive search for small inventories', () =>
 
 test('five Epic T1 deduct the net proceeds from the merchant balance', () => {
   assert.equal(remainingAfterSale(60000, { 'epic-1': 5 }), 6000);
+});
+
+test('tax threshold includes 35000', () => {
+  assert.equal(transactionTax(35000), 10);
+  assert.equal(transactionTax(35001), 20);
+});
+
+test('local settings retain the current entry without character or date fields', () => {
+  const settings = normalizeSettings({
+    character: 'Old name', replenishmentDate: '2027-01-15',
+    merchant: 'bizarre', remaining: 6000, quantities: { 'epic-1': 5 },
+  });
+  assert.equal(settings.merchant, 'bizarre');
+  assert.equal(settings.remaining, 6000);
+  assert.equal(settings.quantities['epic-1'], 5);
+  assert.equal('character' in settings, false);
+  assert.equal('replenishmentDate' in settings, false);
 });

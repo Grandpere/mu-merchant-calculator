@@ -90,7 +90,7 @@ tbody tr:nth-child(3n + 1):not(:first-child) > * { border-top: 1px solid #504260
 .proposal { color: var(--muted); font-size: .8rem; }
 .proposal.selected { color: #d3b7ff; font-weight: 700; }
 .reset { margin-top: 16px; }
-.metrics { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; }
+.metrics { display: grid; grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); gap: 12px; }
 .metric { border: 1px solid var(--line); border-radius: 13px; padding: 16px; background: #211d2c; min-width: 0; }
 .metric.primary { background: linear-gradient(135deg, #38234e, #261b36); border-color: #7956a3; }
 .metric span, .metric strong, .metric small { display: block; }
@@ -109,17 +109,6 @@ footer { text-align: center; font-size: .78rem; padding: 8px; }
   .capacity-input { flex-wrap: wrap; }
   th, td { padding: 9px 7px; }
 }
-.recharge-controls { border-top: 1px solid var(--line); margin-top: 20px; padding-top: 16px; }
-.recharge-controls h3 { margin: 0; font-size: 1rem; }
-.recharge-fields { display: flex; flex-wrap: wrap; align-items: end; gap: 10px; margin-top: 12px; }
-.recharge-fields label { display: grid; gap: 5px; font-size: .85rem; color: var(--muted); }
-.recharge-fields input[type=date] { background: #12101b; color: #f2ecff; border: 1px solid #494057; border-radius: 9px; padding: 9px 10px; }
-#recharge-days { width: 100px; }
 .game-rules { margin-top: 16px; color: var(--muted); font-size: .85rem; line-height: 1.5; }
 .game-rules summary { cursor: pointer; color: var(--accent); }
 .game-rules p { margin: 8px 0 0; }
-
-.character-form { margin-top: 12px; }
-.character-form label { color: var(--muted); font-size: .85rem; }
-.character-fields { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 5px; }
-.character-fields input { background: #12101b; color: #f2ecff; border: 1px solid #494057; border-radius: 9px; padding: 9px 10px; min-width: 0; }
