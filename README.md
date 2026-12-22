@@ -1,4 +1,4 @@
-# MU · Calculateur de marchand
+# MU · Simulateur de vente d’ailes
 
 Calculateur des ventes d’ailes dans MU: Dark Epoch.
 
@@ -12,9 +12,9 @@ Exécuter les tests avec `npm test`.
 
 ## Fonctionnement
 
-- Le Mysterious Merchant dispose de 60 000 garnets sur une période de 30 jours. Le solde se règle selon la valeur affichée dans le jeu.
+- Le Mysterious Merchant est le type de PNJ. En mode gratuit, il porte le nom Suspicious Merchant et dispose de 60 000 garnets sur une période de 30 jours. Le solde se règle selon la valeur affichée dans le jeu.
 - Le prix brut d’une aile doit être inférieur ou égal au solde disponible. Le gain après taxe est déduit du solde lors de la confirmation.
-- Le Bizarre Merchant, disponible après un achat, accepte toutes les quantités saisies.
+- Après un achat, le PNJ porte le nom Bizarre Merchant et accepte toutes les quantités saisies.
 - La taxe est de 10 % jusqu’à 35 000 garnets inclus, puis de 20 %.
 - Pour le marchand limité, le calculateur propose le lot qui rapporte le plus après taxe parmi les lots dont le prix brut total respecte le solde.
 - Le récapitulatif distingue le gain des ventes proposées du gain de toutes les ailes. Avec le marchand illimité, ces gains sont identiques.
